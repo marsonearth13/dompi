@@ -174,7 +174,14 @@ $('save').onclick=()=>{const a=num($('amt').value);if(!a){$('msg').textContent='
 $('zero').onclick=()=>{const t=day(new Date());if(S.items.some(x=>x.d===t)){$('msg').textContent='Hari ini sudah ada catatan.';return}add(0,'Nggak jajan','')};
 $('keep').onclick=()=>{if(!ready)earlyCfg=true;S.budget=num($('budget').value);S.pay=Math.min(28,Math.max(1,+$('pay').value||1));const n=new Date();S.before=num($('before').value);S.beforeKey=day(new Date(n.getFullYear(),n.getMonth()-(n.getDate()<S.pay?1:0),S.pay));store();$('set').open=false;render();scrollTo(0,0)};
 $('budget').value=S.budget?rp(S.budget):'';$('pay').value=S.pay;$('set').open=!S.budget;
-const hi=()=>{$('cat').classList.add('hi');setTimeout(()=>$('cat').classList.remove('hi'),1300)};$('cat').onclick=hi;$('cat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hi()}};
+let ac;function meowSound(){try{
+ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+const t=ac.currentTime,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
+o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(820,t+.15);o.frequency.exponentialRampToValueAtTime(430,t+.65);
+f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(2000,t+.2);f.frequency.linearRampToValueAtTime(800,t+.65);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.7);
+o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.72)}catch(e){}}
+const hi=()=>{meowSound();$('cat').classList.add('hi');setTimeout(()=>$('cat').classList.remove('hi'),1300)};$('cat').onclick=hi;$('cat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hi()}};
 render();document.addEventListener('visibilitychange',()=>render());
 const off=()=>{$('sync').textContent='Data tersimpan di perangkat ini.'};
 (async()=>{try{
