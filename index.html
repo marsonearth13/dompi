@@ -47,30 +47,49 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 @keyframes meow2{50%{transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){#cat *{animation:none!important}}
 .slide{flex:0 0 100%;scroll-snap-align:center;min-width:0}
+.bob{animation:bob 3s ease-in-out infinite alternate}.sway{transform-origin:100px 36px;animation:sway 4s ease-in-out infinite alternate}
+.leg{animation:leg 1.6s ease-in-out infinite alternate}.leg.two{animation-delay:.8s}
+.ear{animation:flap 2.4s ease-in-out infinite}.flap{animation:flap 1.8s ease-in-out infinite}.ear.two,.flap.two{animation-direction:reverse}
+.trunk{transform-origin:100px 84px;animation:sway 2.5s ease-in-out infinite alternate}.bub{animation:rise 3s linear infinite}.bub.two{animation-delay:1.4s}
+.hi .bob,.hi .leg,.hi .flap,.hi .ear{animation-duration:.4s}
+@keyframes bob{to{transform:translateY(-10px)}}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes leg{from{transform:translateX(-4px)}to{transform:translateX(4px)}}@keyframes flap{50%{transform:rotate(10deg)}}@keyframes rise{to{transform:translateY(-110px);opacity:0}}
+#pets button{padding:6px 11px;font-size:14px;background:#ffffffb3;color:#15181a}#pets button[aria-pressed=true]{background:#15181a;color:#fff}
+#splash{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-content:center;text-align:center;color:#15181a;font-size:28px;font-weight:700;animation:bye .5s 1.8s forwards}
+#splash svg{width:min(72vw,300px)}@keyframes bye{to{opacity:0;visibility:hidden}}
 .go{width:100%;background:var(--dark);color:var(--on,#fff);margin-top:6px}
 #amt{font-size:30px;font-weight:700}
 li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bg)}
 ul{list-style:none;padding:0;margin:0}small{color:var(--mut);display:block}
 summary{font-weight:700;cursor:pointer}label{display:block;margin-top:10px}
 </style></head><body>
+<div id="splash" onclick="this.remove()"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="b1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter><filter id="b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<g filter="url(#b1)"><ellipse cx="112" cy="126" rx="62" ry="40" fill="#35c8ff"/><ellipse cx="94" cy="122" rx="62" ry="42" fill="#b05cff"/><ellipse cx="100" cy="104" rx="66" ry="54" fill="#140b22"/></g>
+<path filter="url(#b2)" fill="#07040c" d="M40 68L84 66L124 34L138 76Q168 98 140 132Q118 160 90 146Q58 128 40 68Z"/><g fill="#fff"><circle cx="86" cy="118" r="8"/><circle cx="124" cy="98" r="8"/></g></svg><div>Meowney</div></div>
 <main>
 <div class="hero">
 <svg id="cat" viewBox="0 0 200 180" role="button" tabindex="0" aria-label="Meowney si kucing, ketuk untuk menyapa">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cdf3ec"/><stop offset="1" stop-color="#ffdccd"/></linearGradient></defs>
 <circle cx="100" cy="90" r="86" fill="url(#sky)"/>
-<path class="tail" d="M132 150C178 158 180 118 160 100" fill="none" stroke="#171c29" stroke-width="15" stroke-linecap="round"/>
-<path fill="#171c29" d="M56 160C52 122 62 108 62 90C52 72 54 52 60 24L84 42Q100 37 116 42L140 24C146 52 148 72 138 90C142 112 150 124 144 160Z"/>
+<path data-a="cat" class="tail" d="M132 150C178 158 180 118 160 100" fill="none" stroke="#171c29" stroke-width="15" stroke-linecap="round"/>
+<path data-a="cat" fill="#171c29" d="M56 160C52 122 62 108 62 90C52 72 54 52 60 24L84 42Q100 37 116 42L140 24C146 52 148 72 138 90C142 112 150 124 144 160Z"/>
+<g data-a="fish" class="bob"><path class="tail" style="transform-origin:148px 100px" fill="#ff7a2f" d="M145 100L188 68Q178 100 188 134Z"/><path fill="#ff7a2f" d="M76 52Q100 20 130 54Z"/><ellipse cx="100" cy="96" rx="54" ry="50" fill="#ff9a2e"/><path class="paw" fill="#ffc15c" d="M52 108q-24 4-22 28q22 0 30-16Z"/></g>
+<g data-a="squid" class="bob"><path fill="#b8404f" d="M100 16Q140 46 158 74L134 78Q144 96 138 124H62Q56 96 66 78L42 74Q60 46 100 16Z"/><g fill="none" stroke="#b8404f" stroke-width="11" stroke-linecap="round"><path class="leg" d="M70 120q-8 22-20 34"/><path class="leg two" d="M86 122q4 22-6 42"/><path class="leg" d="M114 122q-4 22 6 42"/><path class="leg two" d="M130 120q8 22 20 34"/></g></g>
+<g data-a="capy"><g fill="#7a4f2e"><circle class="ear" style="transform-origin:64px 48px" cx="62" cy="44" r="13"/><circle class="ear two" style="transform-origin:136px 48px" cx="138" cy="44" r="13"/></g><path fill="#b07a4a" d="M52 164V84Q52 40 100 40T148 84V164Z"/><rect x="70" y="80" width="60" height="34" rx="17" fill="#8d5d38"/><g fill="#7a4f2e"><ellipse class="paw" cx="78" cy="160" rx="16" ry="9"/><ellipse class="paw two" cx="122" cy="160" rx="16" ry="9"/></g></g>
+<g data-a="gajah"><g fill="#7f8ba3"><ellipse class="flap" style="transform-origin:62px 80px" cx="42" cy="80" rx="28" ry="36"/><ellipse class="flap two" style="transform-origin:138px 80px" cx="158" cy="80" rx="28" ry="36"/></g><path fill="#97a3ba" d="M56 164V76Q56 38 100 38T144 76V164Z"/><path class="trunk" d="M100 84Q98 134 110 140T128 130" fill="none" stroke="#7f8ba3" stroke-width="16" stroke-linecap="round"/></g>
+<g data-a="sloth" class="sway"><path stroke="#6b4a2f" stroke-width="12" stroke-linecap="round" d="M14 36H186"/><g fill="none" stroke="#7d6a58" stroke-width="18" stroke-linecap="round"><path d="M66 120Q28 96 40 38M134 120q38-24 26-82"/></g><ellipse cx="100" cy="126" rx="44" ry="42" fill="#7d6a58"/><circle cx="100" cy="76" r="44" fill="#7d6a58"/><ellipse cx="100" cy="82" rx="38" ry="30" fill="#e8d5b7"/><path fill="#5a4636" d="M64 66q18-12 32 0q-8 20-32 12ZM136 66q-18-12-32 0q8 20 32 12Z"/></g>
+<g data-a="sea" fill="none" stroke="#fff" stroke-width="2"><circle class="bub" cx="36" cy="150" r="6"/><circle class="bub two" cx="166" cy="140" r="4"/></g>
 <g class="eyes"><path fill="#ffb338" d="M68 66h26a13 13 0 0 1-26 0ZM106 66h26a13 13 0 0 1-26 0Z"/><g class="pupil" fill="#171c29"><ellipse cx="81" cy="70" rx="3" ry="7"/><ellipse cx="119" cy="70" rx="3" ry="7"/></g></g>
-<path d="M96 85h8l-4 5Z" fill="#ff9d8a"/>
+<path data-a="cat" d="M96 85h8l-4 5Z" fill="#ff9d8a"/>
 <path id="mouth" d="" fill="none" stroke="#ffdccd" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="meow" cx="100" cy="100" rx="6" ry="7" fill="#ff7d72"/>
+<ellipse data-a="cat" class="meow" cx="100" cy="100" rx="6" ry="7" fill="#ff7d72"/>
 <g id="g3" display="none"><path d="M66 110q34 12 68 0" fill="none" stroke="#ff6b5e" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="121" r="6" fill="#ffd447"/></g>
 <g id="g7" display="none" fill="#c4e860"><path d="M100 134l-20-11v22ZM100 134l20-11v22Z"/><circle cx="100" cy="134" r="5"/></g>
 <g id="g14" display="none"><path d="M82 41L102 6l18 35Z" fill="#ff6b5e"/><circle cx="102" cy="7" r="6" fill="#ffd447"/></g>
 <path id="g30" display="none" fill="#ffd447" d="M76 42V16l12 12 12-18 12 18 12-12v26Z"/>
-<g fill="#2b3348"><ellipse class="paw" cx="78" cy="160" rx="17" ry="10"/><ellipse class="paw two" cx="122" cy="160" rx="17" ry="10"/></g>
+<g data-a="cat" fill="#2b3348"><ellipse class="paw" cx="78" cy="160" rx="17" ry="10"/><ellipse class="paw two" cx="122" cy="160" rx="17" ry="10"/></g>
 </svg>
-<p id="say"></p><div class="big" id="today"></div><p id="streak"></p>
+<div id="pets" class="row" style="justify-content:center"></div><p id="say"></p><div class="big" id="today"></div><p id="streak"></p>
 </div>
 <div class="wallet">
 <div>Sisa uang<b id="left"></b></div><div>Hari ke gajian<b id="days"></b></div>
@@ -123,7 +142,7 @@ const num=v=>+v.replace(/\D/g,'');
 const day=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function render(){
-theme();
+theme();pet();
 const n=new Date(),t=day(n),start=new Date(n.getFullYear(),n.getMonth()-(n.getDate()<S.pay?1:0),S.pay),end=new Date(start.getFullYear(),start.getMonth()+1,S.pay);
 const days=Math.round((end-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
 const cur=S.items.filter(x=>x.d>=day(start)&&x.d<day(end));
@@ -260,7 +279,31 @@ o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValu
 f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(2000,t+.2);f.frequency.linearRampToValueAtTime(800,t+.65);
 g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.7);
 o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.72)}catch(e){}}
-const hi=()=>{meowSound();$('cat').classList.add('hi');setTimeout(()=>$('cat').classList.remove('hi'),1300)};$('cat').onclick=hi;$('cat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hi()}};
+const PETS={cat:'Kucing',fish:'Ikan',squid:'Cumi',capy:'Kapibara',gajah:'Gajah',sloth:'Kungkang'};
+let sea=null;const audio=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
+function tone(type,f0,f1,dur,delay=0,vol=.3){const c=audio(),t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.2);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur)}
+function stopSea(){if(sea){sea.forEach(n=>n.stop());sea=null}}
+function sing(type,freqs,dur,delay,vib,depth,vol){const c=audio(),t=c.currentTime+delay,o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain(),dl=c.createDelay(),fb=c.createGain();
+o.type=type;o.frequency.setValueAtTime(freqs[0],t);freqs.slice(1).forEach((f,i)=>o.frequency.exponentialRampToValueAtTime(f,t+dur*(i+1)/(freqs.length-1)));
+l.frequency.value=vib;lg.gain.value=depth;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.25);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+dl.delayTime.value=.33;fb.gain.value=.4;o.connect(g).connect(c.destination);g.connect(dl);dl.connect(fb).connect(dl);dl.connect(c.destination);
+o.start(t);l.start(t);o.stop(t+dur);l.stop(t+dur)}
+function ocean(p){sing('sine',[190,340,260,150],2.8,0,5,7,.25);sing('sine',[380,680,520,300],2.4,.3,5,10,.05);
+if(p==='fish')[.2,.42,.64,1.5,1.72].forEach(d=>sing('sine',[240,720],.14,d,1,0,.3));
+else[.3,.85,1.7].forEach(d=>sing('triangle',[600,1100,700],.38,d,16,60,.16))}
+function voice(){const p=S.pet||'cat';try{
+if(p==='cat')meowSound();
+else if(p==='fish'||p==='squid')ocean(p);
+else if(p==='capy')[0,.16,.32].forEach(d=>tone('triangle',700,950,.11,d));
+else if(p==='gajah'){tone('sawtooth',260,620,.5,0,.2);tone('sawtooth',620,400,.5,.45,.2)}
+else tone('sine',320,120,1.3)}catch(e){}}
+function pet(){const p=S.pet||'cat',water=p==='fish'||p==='squid';
+document.querySelectorAll('#cat [data-a]').forEach(e=>e.style.display=(e.dataset.a===p||e.dataset.a==='sea'&&water)?'':'none');
+const stops=document.querySelectorAll('#sky stop');stops[0].setAttribute('stop-color',water?'#7fd8ee':'#cdf3ec');stops[1].setAttribute('stop-color',water?'#1f6fa8':'#ffdccd');
+[...$('pets').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))}
+Object.entries(PETS).forEach(([k,v])=>{const b=el('button',v,$('pets'));b.dataset.p=k;b.onclick=()=>{stopSea();S.pet=k;if(!ready)earlyCfg=true;store();pet();hi()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSea()});
+const hi=()=>{voice();$('cat').classList.add('hi');setTimeout(()=>$('cat').classList.remove('hi'),1300)};$('cat').onclick=hi;$('cat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hi()}};
 render();document.addEventListener('visibilitychange',()=>render());
 const off=()=>{$('sync').textContent='Data tersimpan di perangkat ini.'};
 (async()=>{try{
@@ -271,7 +314,7 @@ ref.onSnapshot(s=>{
 if(s.metadata?.fromCache)return;
 const first=!ready;
 if(s.exists){const r=JSON.parse(JSON.stringify(s.data()));
-if(first){r.items=r.items.concat(early);if(earlyCfg)Object.assign(r,{budget:S.budget,pay:S.pay,before:S.before,beforeKey:S.beforeKey,goal:S.goal||r.goal||0,theme:S.theme??r.theme,col:S.col??r.col,bg:S.bg??r.bg,dk:S.dk??r.dk,g:S.g??r.g})}
+if(first){r.items=r.items.concat(early);if(earlyCfg)Object.assign(r,{budget:S.budget,pay:S.pay,before:S.before,beforeKey:S.beforeKey,goal:S.goal||r.goal||0,theme:S.theme??r.theme,col:S.col??r.col,bg:S.bg??r.bg,dk:S.dk??r.dk,g:S.g??r.g,pet:S.pet??r.pet})}
 S=r;if(!$('set').contains(document.activeElement)){$('budget').value=S.budget?rp(S.budget):'';$('pay').value=S.pay}
 if(first)$('set').open=!S.budget}
 ready=true;local();$('sync').textContent='Tersinkron';
