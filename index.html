@@ -2,12 +2,12 @@
 <html lang="id"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dompi, catat jajan</title>
+<title>Meowney, catat jajan</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dompi">
-<meta name="claude:search" content="Dompi is an Indonesian expense tracker with a cartoon wallet mascot. You set a budget and payday, log spending in Rupiah with a few taps, see today's allowance and a logging streak, and view totals by category. Lime green and black mobile style.">
+<meta name="apple-mobile-web-app-title" content="Meowney">
+<meta name="claude:search" content="Meowney is an Indonesian expense tracker with a cartoon wallet mascot. You set a budget and payday, log spending in Rupiah with a few taps, see today's allowance and a logging streak, and view totals by category. Lime green and black mobile style.">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#effbdc;--card:#fff;--ink:#15181a;--mut:#5d6657;--lime:#c4e860;--dark:#1d2120;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -55,7 +55,7 @@ summary{font-weight:700;cursor:pointer}label{display:block;margin-top:10px}
 </style></head><body>
 <main>
 <div class="hero">
-<svg id="cat" viewBox="0 0 200 180" role="button" tabindex="0" aria-label="Dompi si kucing, ketuk untuk menyapa">
+<svg id="cat" viewBox="0 0 200 180" role="button" tabindex="0" aria-label="Meowney si kucing, ketuk untuk menyapa">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cdf3ec"/><stop offset="1" stop-color="#ffdccd"/></linearGradient></defs>
 <circle cx="100" cy="90" r="86" fill="url(#sky)"/>
 <path class="tail" d="M132 150C178 158 180 118 160 100" fill="none" stroke="#171c29" stroke-width="15" stroke-linecap="round"/>
@@ -107,7 +107,7 @@ summary{font-weight:700;cursor:pointer}label{display:block;margin-top:10px}
 <details id="set"><summary>Atur budget</summary>
 <label>Budget sebulan (Rp)<input id="budget" inputmode="numeric"></label>
 <label>Tanggal gajian / kiriman (1–28)<input id="pay" type="number" min="1" max="28"></label>
-<label>Sudah terpakai periode ini sebelum pakai Dompi (Rp)<input id="before" inputmode="numeric"></label>
+<label>Sudah terpakai periode ini sebelum pakai Meowney (Rp)<input id="before" inputmode="numeric"></label>
 <button class="go" id="keep">Simpan budget</button></details>
 </main>
 <script>
@@ -134,7 +134,7 @@ let streak=0,d=new Date(n);const has=new Set(S.items.map(x=>x.d));
 if(!has.has(t))d.setDate(d.getDate()-1);
 while(has.has(day(d))){streak++;d.setDate(d.getDate()-1)}
 const bad=S.budget&&(rest<0||total>S.budget);
-$('say').textContent=!S.budget?'Halo, aku Dompi. Isi budget dulu di paling bawah, ya.':bad?'Waduh, jatah hari ini lewat. Besok kita atur lagi.':days<=14?'Babak akhir! Tinggal '+days+' hari, kamu bisa.':'Aman! Jatah jajanmu hari ini:';
+$('say').textContent=!S.budget?'Halo, aku Meowney. Isi budget dulu di paling bawah, ya.':bad?'Waduh, jatah hari ini lewat. Besok kita atur lagi.':days<=14?'Babak akhir! Tinggal '+days+' hari, kamu bisa.':'Aman! Jatah jajanmu hari ini:';
 $('today').textContent=S.budget?rp(rest):'';
 $('mouth').setAttribute('d',bad?'M90 101q10-10 20 0':'M90 95q5 6 10 0q5 6 10 0');
 $('streak').textContent=streak?'🔥 '+streak+' hari rajin nyatat':'Catat hari ini buat mulai streak';
@@ -155,7 +155,7 @@ const gifts=[[3,'Kalung lonceng'],[7,'Dasi kupu-kupu'],[14,'Topi pesta'],[30,'Ma
 $('gifts').textContent='';
 gifts.forEach(([n,name])=>{const got=best>=n,li=el('li','',$('gifts'));el('span',(got?'🎁 ':'🔒 ')+name,li);el('b',got?'Terbuka':n+' hari beruntun',li);$('g'+n).setAttribute('display',got?'inline':'none')});
 if(best>=30)$('g14').setAttribute('display','none');
-const next=gifts.find(x=>best<x[0]);$('goal').textContent=next?'Rekormu '+best+' hari. Kurang '+(next[0]-best)+' hari beruntun dari rekor itu untuk hadiah berikutnya.':'Semua hadiah terbuka. Dompi bangga!'}
+const next=gifts.find(x=>best<x[0]);$('goal').textContent=next?'Rekormu '+best+' hari. Kurang '+(next[0]-best)+' hari beruntun dari rekor itu untuk hadiah berikutnya.':'Semua hadiah terbuka. Meowney bangga!'}
 const COL={Makan:'#2bbf7d',Kopi:'#a8703d',Transport:'#ff9d2e',Kuliah:'#7446ee',Belanja:'#f0506e',Hiburan:'#2ea3f2',Lainnya:'#8b948a'};
 function charts(by,total,a,len,passed,spend){
 const list=Object.entries(by).sort((x,y)=>y[1]-x[1]);let at=0;
