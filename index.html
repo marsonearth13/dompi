@@ -3,6 +3,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meowney, catat jajan</title>
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3)" href="splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3)" href="splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)" href="splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)" href="splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3)" href="splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3)" href="splash-1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3)" href="splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)" href="splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3)" href="splash-1320x2868.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,8 +66,16 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 @keyframes bob{to{transform:translateY(-10px)}}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @keyframes leg{from{transform:translateX(-4px)}to{transform:translateX(4px)}}@keyframes flap{50%{transform:rotate(10deg)}}@keyframes rise{to{transform:translateY(-110px);opacity:0}}
 #pets button{padding:6px 11px;font-size:14px;background:#ffffffb3;color:#15181a}#pets button[aria-pressed=true]{background:#15181a;color:#fff}
-#splash{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-content:center;text-align:center;color:#15181a;font-size:28px;font-weight:700;animation:bye .5s 1.8s forwards}
-#splash svg{width:min(72vw,300px)}@keyframes bye{to{opacity:0;visibility:hidden}}
+#splash{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-content:center;text-align:center;color:#15181a;font-size:28px;font-weight:700;animation:bye .5s 2.6s forwards}
+#splash svg{width:min(72vw,300px);animation:float 1.4s ease-in-out infinite alternate}
+#splash svg>g:first-of-type{transform-origin:100px 110px;animation:glow .9s ease-in-out infinite alternate}
+#splash svg>g:last-of-type{transform-origin:105px 108px;animation:peek 2.2s ease-in-out forwards}
+#splash div{animation:up .7s .4s both}
+@keyframes float{from{transform:translateY(8px) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+@keyframes glow{to{transform:scale(1.14);opacity:.75}}
+@keyframes peek{0%,15%{transform:scaleY(.05)}25%,45%{transform:none}55%{transform:translate(-7px,3px)}70%{transform:translate(6px,-3px)}80%{transform:scaleY(.05)}88%,100%{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}@keyframes bye{to{opacity:0;visibility:hidden}}@keyframes bye{to{opacity:0;visibility:hidden}}
 .go{width:100%;background:var(--dark);color:var(--on,#fff);margin-top:6px}
 #amt{font-size:30px;font-weight:700}
 li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bg)}
@@ -123,6 +142,7 @@ summary{font-weight:700;cursor:pointer}label{display:block;margin-top:10px}
 <ul id="sum"></ul></section>
 <section><h2>Riwayat periode ini</h2><ul id="list"></ul></section>
 <details><summary>Atur warna</summary><div id="colors"></div><button class="go" id="creset">Kembali ke warna awal</button></details>
+<details><summary>Cadangan data</summary><button class="go" id="bcopy">Salin cadangan</button><textarea id="btext" rows="4" aria-label="Teks cadangan" placeholder="Tempel teks cadangan di sini" style="width:100%;margin-top:8px"></textarea><button class="go" id="bload">Pulihkan dari teks</button><small id="bmsg" role="status"></small></details>
 <details id="set"><summary>Atur budget</summary>
 <label>Budget sebulan (Rp)<input id="budget" inputmode="numeric"></label>
 <label>Tanggal gajian / kiriman (1–28)<input id="pay" type="number" min="1" max="28"></label>
@@ -303,6 +323,8 @@ const stops=document.querySelectorAll('#sky stop');stops[0].setAttribute('stop-c
 [...$('pets').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))}
 Object.entries(PETS).forEach(([k,v])=>{const b=el('button',v,$('pets'));b.dataset.p=k;b.onclick=()=>{stopSea();S.pet=k;if(!ready)earlyCfg=true;store();pet();hi()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSea()});
+$('bcopy').onclick=()=>{const t=$('btext');t.value=JSON.stringify(S);t.select();navigator.clipboard?.writeText(t.value).then(()=>{$('bmsg').textContent='Tersalin. Tempel di Notes.'},()=>{$('bmsg').textContent='Salin teks di kotak secara manual.'})};
+$('bload').onclick=()=>{try{const o=JSON.parse($('btext').value);if(!Array.isArray(o.items))throw 0;S=o;store();$('budget').value=S.budget?rp(S.budget):'';$('pay').value=S.pay;render();$('bmsg').textContent='Catatan dipulihkan.'}catch(e){$('bmsg').textContent='Teks cadangannya tidak lengkap atau salah.'}};
 const hi=()=>{voice();$('cat').classList.add('hi');setTimeout(()=>$('cat').classList.remove('hi'),1300)};$('cat').onclick=hi;$('cat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hi()}};
 render();document.addEventListener('visibilitychange',()=>render());
 const off=()=>{$('sync').textContent='Data tersimpan di perangkat ini.'};
