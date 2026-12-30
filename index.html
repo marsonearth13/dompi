@@ -3,6 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meowney, catat jajan</title>
+<meta name="theme-color" content="#effbdc">
+<style>html{background:var(--bg,#effbdc)}</style>
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="splash-750x1334.png">
 <link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="splash-828x1792.png">
 <link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3)" href="splash-1242x2688.png">
@@ -19,7 +21,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meowney">
 <meta name="claude:search" content="Meowney is an Indonesian expense tracker with a cartoon wallet mascot. You set a budget and payday, log spending in Rupiah with a few taps, see today's allowance and a logging streak, and view totals by category. Lime green and black mobile style.">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#effbdc;--card:#fff;--ink:#15181a;--mut:#5d6657;--lime:#c4e860;--dark:#1d2120;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121510;--card:#1e231b;--ink:#f1f7e8;--mut:#a7b39c;--dark:#000;color-scheme:dark}}
@@ -66,11 +68,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 @keyframes bob{to{transform:translateY(-10px)}}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @keyframes leg{from{transform:translateX(-4px)}to{transform:translateX(4px)}}@keyframes flap{50%{transform:rotate(10deg)}}@keyframes rise{to{transform:translateY(-110px);opacity:0}}
 #pets button{padding:6px 11px;font-size:14px;background:#ffffffb3;color:#15181a}#pets button[aria-pressed=true]{background:#15181a;color:#fff}
-#splash{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-content:center;text-align:center;color:#15181a;font-size:28px;font-weight:700;animation:bye .5s 2.6s forwards}
+#splash{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-content:center;text-align:center;color:#15181a;font-size:28px;font-weight:700;animation:bye .3s 1.1s forwards}
 #splash svg{width:min(72vw,300px);animation:float 1.4s ease-in-out infinite alternate}
 #splash svg>g:first-of-type{transform-origin:100px 110px;animation:glow .9s ease-in-out infinite alternate}
 #splash svg>g:last-of-type{transform-origin:105px 108px;animation:peek 2.2s ease-in-out forwards}
-#splash div{animation:up .7s .4s both}
+#splash div{animation:up .25s both}
 @keyframes float{from{transform:translateY(8px) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
 @keyframes glow{to{transform:scale(1.14);opacity:.75}}
 @keyframes peek{0%,15%{transform:scaleY(.05)}25%,45%{transform:none}55%{transform:translate(-7px,3px)}70%{transform:translate(6px,-3px)}80%{transform:scaleY(.05)}88%,100%{transform:none}}
@@ -234,7 +236,8 @@ function mark(i){slide=i;[...$('dots').children].forEach((e,j)=>{e.style.width=j
 function show(i){$('car').scrollTo({left:i*$('car').clientWidth,behavior:'smooth'});mark(i)}
 $('car').onscroll=()=>{const i=Math.round($('car').scrollLeft/$('car').clientWidth);if(i!==slide)mark(i)};
 const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000},text=h=>lum(h)>140?'#15181a':'#ffffff';
-function theme(){const t=S.theme||'#c4e860',r=document.documentElement.style;
+function theme(){setTimeout(()=>document.querySelector('meta[name=theme-color]').content=S.bg||getComputedStyle(document.body).backgroundColor);
+const t=S.theme||'#c4e860',r=document.documentElement.style;
 r.setProperty('--lime',t);r.setProperty('--onl',text(t));
 ['bg','card','ink','mut'].forEach(k=>r.removeProperty('--'+k));
 if(S.bg){const light=lum(S.bg)>140,ink=text(S.bg);r.setProperty('--bg',S.bg);r.setProperty('--card','color-mix(in srgb,'+S.bg+' '+(light?35:85)+'%,#fff)');r.setProperty('--ink',ink);r.setProperty('--mut',ink)}
